@@ -5,10 +5,12 @@ import Reveal from '@/components/Reveal';
 import WaOpenButton from '@/components/WaModal';
 import { packages } from '@/data/packages';
 import { SITE } from '@/data/site';
+import { KEYWORDS, PAGE_KEYWORDS, mergeKeywords } from '@/data/keywords';
 import { team } from '@/data/team';
 import { testimonials } from '@/data/testimonials';
 
 export const metadata = {
+  keywords: mergeKeywords(KEYWORDS, PAGE_KEYWORDS.home),
   alternates: { canonical: '/' },
   openGraph: { url: '/' },
 };

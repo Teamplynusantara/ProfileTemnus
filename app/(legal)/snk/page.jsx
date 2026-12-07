@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import { SITE } from '@/data/site';
+import { KEYWORDS, PAGE_KEYWORDS, mergeKeywords } from '@/data/keywords';
 
 export const metadata = {
   title: 'Syarat & Ketentuan',
   description:
     'Syarat dan Ketentuan layanan Teamply Nusantara — mengatur proses diskusi, pemesanan, pengerjaan, pembayaran, hingga penyelesaian proyek.',
+  keywords: mergeKeywords(KEYWORDS, PAGE_KEYWORDS.snk),
   alternates: { canonical: '/snk/' },
   openGraph: {
     title: 'Syarat & Ketentuan — Teamply Nusantara',

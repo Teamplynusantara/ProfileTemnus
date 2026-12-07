@@ -29,8 +29,10 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-body/60 text-[14px] max-w-[280px]">
-              Jasa pembuatan website profesional yang melayani pembuatan
-              website, landing page, dan portofolio hingga UMKM.
+              Jasa pembuatan website profesional untuk UMKM, bisnis, dan
+              perusahaan di Bogor, Jabodetabek, serta seluruh Indonesia —
+              landing page, website company profile, toko online, hingga
+              template website siap pakai.
             </p>
           </div>
 
@@ -114,6 +116,13 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+
+        <p className="text-body/50 text-[12.5px] leading-relaxed pt-[22px] sm:pt-[26px]">
+          Layanan: jasa pembuatan website, landing page, website company
+          profile, website UMKM, toko online, aplikasi web, maintenance website,
+          dan template website siap pakai untuk UMKM, bisnis, dan perusahaan di
+          Bogor, Jabodetabek, serta seluruh Indonesia.
+        </p>
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 py-[22px] sm:py-[26px] font-['JetBrains_Mono',monospace] text-[11px] sm:text-[11.5px] text-body/45">
           <span>

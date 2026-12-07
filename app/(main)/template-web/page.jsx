@@ -2,11 +2,13 @@ import TemplateCatalog from '@/components/TemplateCatalog';
 import WaOpenButton from '@/components/WaModal';
 import { SITE } from '@/data/site';
 import { templates } from '@/data/templates';
+import { KEYWORDS, PAGE_KEYWORDS, mergeKeywords } from '@/data/keywords';
 
 export const metadata = {
   title: 'Katalog Template Website Siap Pakai',
   description:
     'Pilih template website siap pakai dari Teamply Nusantara — beli, unduh, lalu ganti isinya sesuai bisnismu. Harga transparan, kode rapi, siap dipakai.',
+  keywords: mergeKeywords(KEYWORDS, PAGE_KEYWORDS.template),
   alternates: { canonical: '/template-web/' },
   openGraph: {
     title: 'Katalog Template Website Siap Pakai — Teamply Nusantara',

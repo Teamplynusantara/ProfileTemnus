@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { templates, getTemplateCategories } from '@/data/templates';
-import { formatRupiah } from '@/data/site';
 import FilterButtons from './FilterButtons';
 import SortSelect from './SortSelect';
 
@@ -119,10 +118,7 @@ export default function TemplateCatalog() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-1 justify-between">
-                  <p className="text-xl text-primary font-bold font-['Syne'] sm:text-2xl">
-                    {formatRupiah(t.price)}
-                  </p>
+                <div className="flex flex-wrap items-center gap-3 pt-1 justify-end">
                   <Link
                     href={`/template-web/${t.slug}/`}
                     className="inline-flex items-center gap-2 px-2 py-1.5 rounded-full text-primary text-sm font-medium relative after:content-[''] after:absolute after:left-2 after:right-2 after:bottom-1 after:h-[1px] after:bg-primary after:scale-x-0 after:origin-left after:transition-transform after:duration-300 group-hover:after:scale-x-100 cursor-pointer"

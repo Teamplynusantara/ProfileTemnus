@@ -5,6 +5,7 @@ import TemplatePreview from "@/components/TemplatePreview";
 import WaOpenButton from "@/components/WaModal";
 import { SITE, formatRupiah } from "@/data/site";
 import { templates, getTemplateBySlug } from "@/data/templates";
+import { KEYWORDS, PAGE_KEYWORDS, mergeKeywords } from "@/data/keywords";
 
 /* ──── Static params untuk static export Next.js ──── */
 export function generateStaticParams() {
@@ -21,6 +22,16 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description: template.description,
+    keywords: mergeKeywords(
+      KEYWORDS,
+      PAGE_KEYWORDS.template,
+      [
+        template.title,
+        template.category,
+        `template ${template.category.toLowerCase()}`,
+      ],
+      template.tech ?? []
+    ),
     alternates: { canonical: `/template-web/${template.slug}/` },
     openGraph: {
       title: `${title} — ${SITE.name}`,

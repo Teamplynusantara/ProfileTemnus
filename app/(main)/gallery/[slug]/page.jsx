@@ -5,6 +5,7 @@ import Reveal from '@/components/Reveal';
 import WaOpenButton from '@/components/WaModal';
 import { SITE } from '@/data/site';
 import { getGalleryBySlug, galleries } from '@/data/galleries';
+import { KEYWORDS, PAGE_KEYWORDS, mergeKeywords } from '@/data/keywords';
 
 /** Daftar slug untuk prerender statis (wajib untuk output export). */
 export function generateStaticParams() {
@@ -20,6 +21,12 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description: gallery.description,
+    keywords: mergeKeywords(
+      KEYWORDS,
+      PAGE_KEYWORDS.gallery,
+      [gallery.title, gallery.category, `contoh website ${gallery.category.toLowerCase()}`],
+      gallery.tags ?? []
+    ),
     alternates: { canonical: `/gallery/${gallery.slug}/` },
     openGraph: {
       title: `${title} — ${SITE.name}`,

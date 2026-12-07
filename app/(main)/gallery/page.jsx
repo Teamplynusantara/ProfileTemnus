@@ -2,11 +2,13 @@ import GalleryCatalog from '@/components/GalleryCatalog';
 import WaOpenButton from '@/components/WaModal';
 import { SITE } from '@/data/site';
 import { galleries } from '@/data/galleries';
+import { KEYWORDS, PAGE_KEYWORDS, mergeKeywords } from '@/data/keywords';
 
 export const metadata = {
   title: 'Galeri Proyek Website',
   description:
     'Lihat proyek website yang sudah kami bangun untuk portofolio personal, UMKM, hingga bisnis di seluruh Indonesia — lengkap dengan detail dan link live websitenya.',
+  keywords: mergeKeywords(KEYWORDS, PAGE_KEYWORDS.gallery),
   alternates: { canonical: '/gallery/' },
   openGraph: {
     title: 'Galeri Proyek Website — Teamply Nusantara',
