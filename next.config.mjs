@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Penanda bahwa proyek sudah mengikuti upgrade keamanan Next.js
+  // (dijalankan lewat `next upgrade --agent=security`).
+  experimental: {
+    agentUpgrade: 'security',
+  },
+
   // Output statis: `npm run build` menghasilkan folder `out/`
   // yang bisa di-upload ke hosting apa pun (sama seperti website HTML lama).
   output: 'export',
