@@ -137,12 +137,12 @@ export function WaModal() {
           ×
         </button>
 
-        <div className="font-['JetBrains_Mono',monospace] text-[11px] tracking-[0.14em] uppercase text-accent flex items-center gap-[10px] mb-3 before:content-[''] before:w-[16px] before:h-[1px] before:bg-primary before:inline-block">
+        <div className="font-mono text-[11px] tracking-[0.14em] uppercase text-accent flex items-center gap-[10px] mb-3 before:content-[''] before:w-[16px] before:h-[1px] before:bg-primary before:inline-block">
           Chat Otomatis
         </div>
         <h3
           id="waModalTitle"
-          className="font-['Space_Grotesk',sans-serif] font-semibold text-[22px] sm:text-[24px] mb-1 pr-8"
+          className="font-display font-semibold text-[22px] sm:text-[24px] mb-1 pr-8"
         >
           Diskusikan Proyek Anda
         </h3>
@@ -155,7 +155,7 @@ export function WaModal() {
           <div>
             <label
               htmlFor="waNama"
-              className="font-['JetBrains_Mono',monospace] text-[11px] uppercase tracking-[0.05em] text-secondary/70"
+              className="font-mono text-[11px] uppercase tracking-[0.05em] text-secondary/70"
             >
               Nama
             </label>
@@ -174,7 +174,7 @@ export function WaModal() {
           <div>
             <label
               htmlFor="waPaket"
-              className="font-['JetBrains_Mono',monospace] text-[11px] uppercase tracking-[0.05em] text-secondary/70"
+              className="font-mono text-[11px] uppercase tracking-[0.05em] text-secondary/70"
             >
               Jenis Paket / Layanan
             </label>
@@ -195,7 +195,7 @@ export function WaModal() {
           <div>
             <label
               htmlFor="waPesan"
-              className="font-['JetBrains_Mono',monospace] text-[11px] uppercase tracking-[0.05em] text-secondary/70"
+              className="font-mono text-[11px] uppercase tracking-[0.05em] text-secondary/70"
             >
               Pesan
             </label>
@@ -240,7 +240,7 @@ export function WaModal() {
           <button
             type="submit"
             disabled={!snk}
-            className={`w-full font-['JetBrains_Mono',monospace] text-[13px] px-[26px] py-[14px] rounded-full tracking-[0.03em] inline-flex items-center justify-center gap-2 transition-all duration-200 mt-2 ${
+            className={`w-full font-mono text-[13px] px-[26px] py-[14px] rounded-full tracking-[0.03em] inline-flex items-center justify-center gap-2 transition-all duration-200 mt-2 ${
               snk
                 ? 'bg-primary text-body cursor-pointer hover:-translate-y-[2px]'
                 : 'bg-gray-300 text-gray-500 cursor-not-allowed opacity-70'

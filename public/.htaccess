@@ -31,6 +31,17 @@
   </IfModule>
 </IfModule>
 
+# Tipe MIME yang kadang belum terdaftar di cPanel
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+</IfModule>
+
+# Kompresi Brotli (lebih kecil dari gzip) bila modul tersedia
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
 # Fallback: file yang tidak ada -> coba versi .html (untuk URL lama)
 <IfModule mod_rewrite.c>
   RewriteCond %{REQUEST_URI} !^/_next/

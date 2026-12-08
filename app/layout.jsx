@@ -1,9 +1,33 @@
 import './globals.css';
+import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import ScrollBehavior from '@/components/ScrollBehavior';
 import { WaModal } from '@/components/WaModal';
 import { WaProvider } from '@/components/WaProvider';
 import { SITE } from '@/data/site';
 import { KEYWORDS } from '@/data/keywords';
+
+/**
+ * Font di-self-host lewat next/font (tanpa request ke fonts.googleapis.com).
+ * `display: 'swap'` menjaga teks tetap tampil saat font dimuat, dan
+ * `variable` membuat keluarga font bisa dipakai dari Tailwind/CSS.
+ */
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-jetbrains-mono',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-space-grotesk',
+});
 
 /** SEO default — halaman lain menimpa lewat `export const metadata`. */
 export const metadata = {
@@ -32,8 +56,8 @@ export const metadata = {
     },
   },
   icons: {
-    icon: [{ url: SITE.logo, type: 'image/png' }],
-    apple: [{ url: SITE.logo }],
+    icon: [{ url: SITE.logoPng, type: 'image/png' }],
+    apple: [{ url: SITE.appleIcon, sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
     type: 'website',
@@ -42,13 +66,13 @@ export const metadata = {
     title: SITE.title,
     description: SITE.description,
     url: '/',
-    images: [{ url: SITE.logo, width: 500, height: 500, alt: SITE.name }],
+    images: [{ url: SITE.logoPng, width: 500, height: 500, alt: SITE.name }],
   },
   twitter: {
     card: 'summary_large_image',
     title: SITE.title,
     description: SITE.description,
-    images: [SITE.logo],
+    images: [SITE.logoPng],
   },
   alternates: {
     canonical: '/',
@@ -93,9 +117,9 @@ const jsonLd = {
       description: SITE.description,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE.url}${SITE.logo}`,
+        url: `${SITE.url}${SITE.logoPng}`,
       },
-      image: `${SITE.url}${SITE.logo}`,
+      image: `${SITE.url}${SITE.logoPng}`,
       email: SITE.email,
       telephone: SITE.phoneHref,
       foundingDate: SITE.establishedSince,
@@ -146,26 +170,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" className="scroll-smooth">
+    <html
+      lang="id"
+      className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} scroll-smooth`}
+    >
       <head>
-        {/* Google Fonts — dimuat sekali (dulu dobel) */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400..800&display=swap"
-          rel="stylesheet"
-        />
-
-        {/* Ikon Remixicon */}
-        <link
-          href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
-          rel="stylesheet"
-        />
-
         {/* Konten tetap tampil walau JavaScript mati */}
         <noscript>
           <style>{`.reveal,.reveal-left,.reveal-right,.reveal-scale{opacity:1!important;transform:none!important}`}</style>
@@ -181,7 +190,7 @@ export default function RootLayout({ children }) {
           menyuntik atribut ke <body> sebelum React hydrate. */}
       <body
         suppressHydrationWarning
-        className="bg-body text-primary font-['Inter',sans-serif] leading-relaxed antialiased"
+        className="bg-body text-primary font-body leading-relaxed antialiased"
       >
         <WaProvider>
           {children}

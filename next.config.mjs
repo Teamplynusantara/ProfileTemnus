@@ -4,6 +4,10 @@ const nextConfig = {
   // (dijalankan lewat `next upgrade --agent=security`).
   experimental: {
     agentUpgrade: 'security',
+
+    // Inline CSS ke <head> supaya HTML tidak menunggu request stylesheet
+    // (menghilangkan render-blocking CSS + critical request chain).
+    inlineCss: true,
   },
 
   // Output statis: `npm run build` menghasilkan folder `out/`

@@ -43,7 +43,7 @@ export default function GalleryPage() {
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden pt-[116px] lg:pt-[150px] pb-10 border-b border-[#D4CFBC]">
         <div className="max-w-[1180px] mx-auto px-5 sm:px-[40px] grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] justify-between items-end gap-6">
-          <h1 className="font-['Space_Grotesk',sans-serif] font-semibold text-[38px] sm:text-[48px] lg:text-[64px] leading-[1.05] tracking-[-0.01em] mb-[26px]">
+          <h1 className="font-display font-semibold text-[38px] sm:text-[48px] lg:text-[64px] leading-[1.05] tracking-[-0.01em] mb-[26px]">
             Portofolio Terbaik dari{' '}
             <span className="text-accent">Teamply Nusantara</span>
           </h1>
@@ -56,13 +56,13 @@ export default function GalleryPage() {
             <div className="flex flex-wrap gap-3">
               <a
                 href="#galeri"
-                className="font-['JetBrains_Mono',monospace] text-[12.5px] bg-primary text-body px-5 py-[11px] rounded-full tracking-[0.03em] inline-flex items-center gap-2 hover:-translate-y-[2px] transition-transform duration-200 cursor-pointer"
+                className="font-mono text-[12.5px] bg-primary text-body px-5 py-[11px] rounded-full tracking-[0.03em] inline-flex items-center gap-2 hover:-translate-y-[2px] transition-transform duration-200 cursor-pointer"
               >
                 Lihat Galeri →
               </a>
               <WaOpenButton
                 as="a"
-                className="font-['JetBrains_Mono',monospace] text-[12.5px] border border-primary px-5 py-[11px] rounded-full tracking-[0.03em] hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer"
+                className="font-mono text-[12.5px] border border-primary px-5 py-[11px] rounded-full tracking-[0.03em] hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer"
               >
                 Pesan Website
               </WaOpenButton>

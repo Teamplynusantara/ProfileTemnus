@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import Icon from './Icon';
 import WaOpenButton from './WaModal';
 import { SITE } from '@/data/site';
 
@@ -121,10 +122,15 @@ export default function Header() {
             <img
               src={SITE.logo}
               alt=""
+              width={40}
+              height={40}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="w-7 h-7 sm:w-8 sm:h-8 object-contain relative z-10"
             />
           </div>
-          <span className="font-['Space_Grotesk',sans-serif] font-bold text-[13px] sm:text-[15px] tracking-[0.02em] truncate">
+          <span className="font-display font-bold text-[13px] sm:text-[15px] tracking-[0.02em] truncate">
             TEAMPLYNUSANTARA
           </span>
         </Link>
@@ -186,10 +192,10 @@ export default function Header() {
                   <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.5fr] gap-8 lg:gap-14">
                     {/* Intro Column */}
                     <div className="flex flex-col justify-center">
-                      <span className="font-['JetBrains_Mono',monospace] text-[11px] tracking-[0.14em] uppercase text-primary mb-3">
+                      <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-primary mb-3">
                         Jelajahi
                       </span>
-                      <h3 className="font-['Space_Grotesk',sans-serif] text-2xl sm:text-3xl font-bold text-primary leading-tight">
+                      <h3 className="font-display text-2xl sm:text-3xl font-bold text-primary leading-tight">
                         Galeri &amp; Template
                       </h3>
                       <p className="mt-3 text-sm leading-6 text-secondary max-w-sm">
@@ -209,9 +215,10 @@ export default function Header() {
                         >
                           <div className="flex items-center justify-between mb-5">
                             <div className="w-11 h-11 rounded-lg border border-[#D4CFBC] bg-primary/[0.04] flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-body transition-colors duration-200">
-                              <i
-                                className={`${menu.icon} text-xl text-primary group-hover:text-body`}
-                              ></i>
+                              <Icon
+                                name={menu.icon}
+                                className="text-xl text-primary group-hover:text-body"
+                              />
                             </div>
                             <svg
                               className="w-4 h-4 text-secondary/60 group-hover:text-primary group-hover:translate-x-1 transition-all duration-200"
@@ -230,7 +237,7 @@ export default function Header() {
                           </div>
 
                           <div>
-                            <h4 className="font-['Space_Grotesk',sans-serif] text-base font-bold text-primary">
+                            <h4 className="font-display text-base font-bold text-primary">
                               {menu.title}
                             </h4>
                             <p className="mt-2 text-sm leading-6 text-secondary">
@@ -238,7 +245,7 @@ export default function Header() {
                             </p>
                           </div>
 
-                          <span className="mt-5 pt-4 border-t border-[#D4CFBC]/70 text-[11px] font-['JetBrains_Mono',monospace] tracking-wide text-secondary group-hover:text-primary transition-colors">
+                          <span className="mt-5 pt-4 border-t border-[#D4CFBC]/70 text-[11px] font-mono tracking-wide text-secondary group-hover:text-primary transition-colors">
                             {menu.cta}
                           </span>
                         </Link>
@@ -251,7 +258,7 @@ export default function Header() {
                     <p className="text-xs text-secondary">
                       TEAMPLYNUSANTARA — Galeri &amp; Template Website.
                     </p>
-                    <span className="font-['JetBrains_Mono',monospace] text-[10px] tracking-wider text-secondary/70">
+                    <span className="font-mono text-[10px] tracking-wider text-secondary/70">
                       EXPLORE OUR WORK
                     </span>
                   </div>
@@ -264,7 +271,7 @@ export default function Header() {
         {/* CTA + Mobile Toggle */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <WaOpenButton
-            className="hidden sm:inline-flex font-['JetBrains_Mono',monospace] text-[12.5px] border border-primary px-5 py-[10px] rounded-full tracking-[0.03em] hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer"
+            className="hidden sm:inline-flex font-mono text-[12.5px] border border-primary px-5 py-[10px] rounded-full tracking-[0.03em] hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer"
             onClick={() => setMobileOpen(false)}
           >
             Hubungi Kami
@@ -370,7 +377,7 @@ export default function Header() {
           </div>
 
           <WaOpenButton
-            className="mt-4 text-center font-['JetBrains_Mono',monospace] text-[12.5px] border border-primary px-5 py-[12px] rounded-full tracking-[0.03em] hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer"
+            className="mt-4 text-center font-mono text-[12.5px] border border-primary px-5 py-[12px] rounded-full tracking-[0.03em] hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer"
             onClick={() => setMobileOpen(false)}
           >
             Hubungi Kami

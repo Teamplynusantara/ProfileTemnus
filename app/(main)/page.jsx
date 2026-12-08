@@ -8,6 +8,7 @@ import { SITE } from '@/data/site';
 import { KEYWORDS, PAGE_KEYWORDS, mergeKeywords } from '@/data/keywords';
 import { team } from '@/data/team';
 import { testimonials } from '@/data/testimonials';
+import Icon from '@/components/Icon';
 
 export const metadata = {
   keywords: mergeKeywords(KEYWORDS, PAGE_KEYWORDS.home),
@@ -16,10 +17,10 @@ export const metadata = {
 };
 
 const kickerClass =
-  "font-['JetBrains_Mono',monospace] text-[12px] tracking-[0.14em] uppercase text-accent flex items-center gap-[10px] before:content-[''] before:w-[16px] before:h-[1px] before:bg-primary before:inline-block";
+  "font-mono text-[12px] tracking-[0.14em] uppercase text-accent flex items-center gap-[10px] before:content-[''] before:w-[16px] before:h-[1px] before:bg-primary before:inline-block";
 
 const headingClass =
-  'font-[\'Space_Grotesk\',sans-serif] font-semibold text-[26px] sm:text-[36px] lg:text-[42px] leading-[1.16] sm:leading-[1.12]';
+  'font-display font-semibold text-[26px] sm:text-[36px] lg:text-[42px] leading-[1.16] sm:leading-[1.12]';
 
 function CheckIcon() {
   return (
@@ -50,7 +51,7 @@ export default function HomePage() {
             <div className={`${kickerClass} mb-[22px]`}>
               Jasa Pembuatan website
             </div>
-            <h1 className="font-['Space_Grotesk',sans-serif] font-semibold text-[38px] sm:text-[48px] lg:text-[64px] leading-[1.05] tracking-[-0.01em] mb-[26px]">
+            <h1 className="font-display font-semibold text-[38px] sm:text-[48px] lg:text-[64px] leading-[1.05] tracking-[-0.01em] mb-[26px]">
               Membuat website <br /> tampil{' '}
               <em className="not-italic text-accent">lebih profesional</em>
               <br />
@@ -64,13 +65,13 @@ export default function HomePage() {
             <div className="flex gap-[14px] items-center mb-[44px]">
               <a
                 href="#layanan"
-                className="font-['JetBrains_Mono',monospace] text-[13px] bg-primary text-body px-[26px] py-[14px] rounded-full tracking-[0.03em] inline-flex items-center gap-2 hover:-translate-y-[2px] transition-transform duration-200 cursor-pointer"
+                className="font-mono text-[13px] bg-primary text-body px-[26px] py-[14px] rounded-full tracking-[0.03em] inline-flex items-center gap-2 hover:-translate-y-[2px] transition-transform duration-200 cursor-pointer"
               >
                 Lihat Paket Jasa →
               </a>
               <Link
                 href="/snk"
-                className="font-['JetBrains_Mono',monospace] text-[13px] text-primary px-[6px] py-[14px] tracking-[0.03em] border-b border-primary cursor-pointer"
+                className="font-mono text-[13px] text-primary px-[6px] py-[14px] tracking-[0.03em] border-b border-primary cursor-pointer"
               >
                 Syarat &amp; Ketentuan
               </Link>
@@ -88,16 +89,20 @@ export default function HomePage() {
               alt={`${SITE.name} Logo`}
               width={500}
               height={500}
-              priority
+              preload
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              sizes="(max-width: 640px) 340px, (max-width: 1024px) 340px, 440px"
               className="relative z-10"
             />
-            <span className="absolute font-['JetBrains_Mono',monospace] text-[10.5px] text-accent tracking-[0.05em] bg-body px-[6px] py-[2px] top-[6%] left-[2%]">
+            <span className="absolute font-mono text-[10.5px] text-accent tracking-[0.05em] bg-body px-[6px] py-[2px] top-[6%] left-[2%]">
               return view(/teamplynusantara);
             </span>
-            <span className="absolute font-['JetBrains_Mono',monospace] text-[10.5px] text-accent tracking-[0.05em] bg-body px-[6px] py-[2px] bottom-[8%] right-[0%] text-right">
+            <span className="absolute font-mono text-[10.5px] text-accent tracking-[0.05em] bg-body px-[6px] py-[2px] bottom-[8%] right-[0%] text-right">
               class=&quot;text-body&quot;
             </span>
-            <span className="absolute font-['JetBrains_Mono',monospace] text-[10.5px] text-accent tracking-[0.05em] bg-body px-[6px] py-[2px] top-[46%] -right-[2%]">
+            <span className="absolute font-mono text-[10.5px] text-accent tracking-[0.05em] bg-body px-[6px] py-[2px] top-[46%] -right-[2%]">
               const TN = true
             </span>
           </div>
@@ -133,20 +138,20 @@ export default function HomePage() {
                 sesuai dengan cerita mereka.
               </p>
               <ul className="list-none mt-[26px] text-right">
-                <li className="font-['JetBrains_Mono',monospace] text-[12px] sm:text-[12.5px] flex flex-col sm:flex-row justify-between gap-1 sm:gap-0 py-[14px] border-t border-[#D4CFBC] text-secondary text-left sm:text-right">
-                  <b className="font-['Inter',sans-serif] font-semibold text-primary text-[14px] flex items-center">
+                <li className="font-mono text-[12px] sm:text-[12.5px] flex flex-col sm:flex-row justify-between gap-1 sm:gap-0 py-[14px] border-t border-[#D4CFBC] text-secondary text-left sm:text-right">
+                  <b className="font-body font-semibold text-primary text-[14px] flex items-center">
                     Framework
                   </b>
                   <span>Tailwind CSS, Laravel, dll</span>
                 </li>
-                <li className="font-['JetBrains_Mono',monospace] text-[12px] sm:text-[12.5px] flex flex-col sm:flex-row justify-between gap-1 sm:gap-0 py-[14px] border-t border-[#D4CFBC] text-secondary text-left sm:text-right">
-                  <b className="font-['Inter',sans-serif] font-semibold text-primary text-[14px] flex items-center">
+                <li className="font-mono text-[12px] sm:text-[12.5px] flex flex-col sm:flex-row justify-between gap-1 sm:gap-0 py-[14px] border-t border-[#D4CFBC] text-secondary text-left sm:text-right">
+                  <b className="font-body font-semibold text-primary text-[14px] flex items-center">
                     Cakupan
                   </b>
                   <span>Indonesia</span>
                 </li>
-                <li className="font-['JetBrains_Mono',monospace] text-[12px] sm:text-[12.5px] flex flex-col sm:flex-row justify-between gap-1 sm:gap-0 py-[14px] border-t border-b border-[#D4CFBC] text-secondary text-left sm:text-right">
-                  <b className="font-['Inter',sans-serif] font-semibold text-primary text-[14px] flex items-center">
+                <li className="font-mono text-[12px] sm:text-[12.5px] flex flex-col sm:flex-row justify-between gap-1 sm:gap-0 py-[14px] border-t border-b border-[#D4CFBC] text-secondary text-left sm:text-right">
+                  <b className="font-body font-semibold text-primary text-[14px] flex items-center">
                     Kualifikasi
                   </b>
                   <span>
@@ -163,38 +168,38 @@ export default function HomePage() {
             >
               <div className="grid grid-cols-2 gap-[18px] sm:gap-[24px]">
                 <div className="pb-[20px] sm:pb-[24px] mb-[20px] sm:mb-[24px] border-b border-[#D4CFBC]">
-                  <b className="font-['Space_Grotesk',sans-serif] text-[26px] sm:text-[32px] block mb-1">
+                  <b className="font-display text-[26px] sm:text-[32px] block mb-1">
                     2025
                   </b>
-                  <span className="font-['JetBrains_Mono',monospace] text-[10px] sm:text-[11px] uppercase tracking-[0.07em] text-accent">
+                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.07em] text-accent">
                     Tahun Berdiri
                   </span>
                 </div>
                 <div className="pb-[20px] sm:pb-[24px] mb-[20px] sm:mb-[24px] border-b border-[#D4CFBC]">
-                  <b className="font-['Space_Grotesk',sans-serif] text-[26px] sm:text-[32px] block mb-1">
+                  <b className="font-display text-[26px] sm:text-[32px] block mb-1">
                     98%
                   </b>
-                  <span className="font-['JetBrains_Mono',monospace] text-[10px] sm:text-[11px] uppercase tracking-[0.07em] text-accent">
+                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.07em] text-accent">
                     Klien Puas
                   </span>
                 </div>
                 <div>
-                  <b className="font-['Space_Grotesk',sans-serif] text-[26px] sm:text-[32px] block mb-1">
+                  <b className="font-display text-[26px] sm:text-[32px] block mb-1">
                     5+
                   </b>
-                  <span className="font-['JetBrains_Mono',monospace] text-[10px] sm:text-[11px] uppercase tracking-[0.07em] text-accent">
+                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.07em] text-accent">
                     Proyek yang dikerjakan
                   </span>
                 </div>
                 <div>
-                  <b className="font-['Space_Grotesk',sans-serif] text-[26px] sm:text-[32px] block mb-1">
+                  <b className="font-display text-[26px] sm:text-[32px] block mb-1">
                     10 jam
                   </b>
-                  <span className="font-['JetBrains_Mono',monospace] text-[10px] sm:text-[11px] uppercase tracking-[0.07em] text-accent">
+                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.07em] text-accent">
                     Waktu Operasional
                   </span>{' '}
                   <br />
-                  <span className="font-['JetBrains_Mono',monospace] text-[8px] sm:text-[9px] uppercase tracking-[0.07em] text-accent">
+                  <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.07em] text-accent">
                     09.00 s/d 19.00 WIB weekday
                   </span>
                 </div>
@@ -233,18 +238,18 @@ export default function HomePage() {
                 className="group relative bg-[#FBFAF6] p-[26px_22px] sm:p-[34px_26px] flex flex-col transition-all duration-300 ease-out hover:bg-[#403B84] hover:z-10 hover:shadow-xl"
               >
                 {p.featured && (
-                  <span className="absolute top-4 right-4 bg-[#403B84] text-white group-hover:bg-white group-hover:text-[#403B84] font-['JetBrains_Mono',monospace] text-[9.5px] uppercase tracking-wider px-2.5 py-1 rounded-full font-medium transition-colors duration-300">
+                  <span className="absolute top-4 right-4 bg-[#403B84] text-white group-hover:bg-white group-hover:text-[#403B84] font-mono text-[9.5px] uppercase tracking-wider px-2.5 py-1 rounded-full font-medium transition-colors duration-300">
                     Populer
                   </span>
                 )}
 
-                <div className="font-['JetBrains_Mono',monospace] text-[11px] text-accent mb-[18px] sm:mb-[22px] tracking-[0.06em] group-hover:text-[#B8B4E0] transition-colors duration-300">
+                <div className="font-mono text-[11px] text-accent mb-[18px] sm:mb-[22px] tracking-[0.06em] group-hover:text-[#B8B4E0] transition-colors duration-300">
                   PAKET {p.no}
                 </div>
-                <h3 className="font-['Space_Grotesk',sans-serif] font-semibold text-[19px] sm:text-[20px] mb-2 group-hover:text-white transition-colors duration-300">
+                <h3 className="font-display font-semibold text-[19px] sm:text-[20px] mb-2 group-hover:text-white transition-colors duration-300">
                   {p.name}
                 </h3>
-                <div className="font-['JetBrains_Mono',monospace] text-[11px] sm:text-[11.5px] text-accent mb-[16px] sm:mb-[18px] uppercase tracking-[0.04em] group-hover:text-[#B8B4E0] transition-colors duration-300">
+                <div className="font-mono text-[11px] sm:text-[11.5px] text-accent mb-[16px] sm:mb-[18px] uppercase tracking-[0.04em] group-hover:text-[#B8B4E0] transition-colors duration-300">
                   {p.tagline}
                 </div>
                 <p className="text-[13.5px] text-secondary mb-[20px] sm:mb-[22px] flex-grow group-hover:text-white/80 transition-colors duration-300 leading-relaxed">
@@ -265,7 +270,7 @@ export default function HomePage() {
 
                 {/* Maintenance Opsional */}
                 <div className="mt-auto mb-[18px] p-[12px_14px] rounded-[10px] border border-[#D4CFBC] bg-body/30 group-hover:bg-white/10 group-hover:border-[#5A54A0] transition-colors duration-300">
-                  <div className="font-['JetBrains_Mono',monospace] text-[10px] uppercase tracking-[0.04em] text-accent group-hover:text-[#B8B4E0]">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.04em] text-accent group-hover:text-[#B8B4E0]">
                     Maintenance Opsional
                   </div>
                   <div className="text-[12px] text-secondary mt-1 group-hover:text-white/90">
@@ -280,15 +285,15 @@ export default function HomePage() {
                 </div>
 
                 {/* Price & CTA */}
-                <div className="font-['JetBrains_Mono',monospace] text-[12px] text-accent pt-[18px] border-t border-[#D4CFBC] mb-5 group-hover:text-[#B8B4E0] group-hover:border-[#5A54A0] transition-colors duration-300">
+                <div className="font-mono text-[12px] text-accent pt-[18px] border-t border-[#D4CFBC] mb-5 group-hover:text-[#B8B4E0] group-hover:border-[#5A54A0] transition-colors duration-300">
                   Mulai dari
-                  <b className="block font-['Space_Grotesk',sans-serif] text-[22px] text-primary font-semibold mt-[2px] group-hover:text-white transition-colors duration-300">
+                  <b className="block font-display text-[22px] text-primary font-semibold mt-[2px] group-hover:text-white transition-colors duration-300">
                     {p.priceLabel}
                   </b>
                 </div>
                 <WaOpenButton
                   paket={p.waPaket}
-                  className="font-['JetBrains_Mono',monospace] text-[12px] text-center py-[12px] px-4 border border-primary text-primary rounded-full transition-all duration-300 ease-out group-hover:border-white group-hover:text-white group-hover:hover:bg-white group-hover:hover:text-[#403B84] hover:scale-[1.02] active:scale-95 cursor-pointer"
+                  className="font-mono text-[12px] text-center py-[12px] px-4 border border-primary text-primary rounded-full transition-all duration-300 ease-out group-hover:border-white group-hover:text-white group-hover:hover:bg-white group-hover:hover:text-[#403B84] hover:scale-[1.02] active:scale-95 cursor-pointer"
                 >
                   Pesan Paket
                 </WaOpenButton>
@@ -328,6 +333,7 @@ export default function HomePage() {
                     width={member.imageWidth}
                     height={member.imageHeight}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-auto object-cover group-hover:scale-105 transition duration-500"
                   />
                 </div>
@@ -412,12 +418,12 @@ export default function HomePage() {
                       rel="noopener noreferrer"
                       className="flex gap-2 items-center bg-white border border-[#D4CFBC] rounded-md px-3 py-1 h-6 w-full text-[12px] text-black/70 cursor-pointer hover:bg-primary hover:text-white transition-all ease-in-out duration-500"
                     >
-                      <i className="ri-lock-line"></i>
+                      <Icon name="ri-lock-line" />
                       <p className="truncate">{t.siteLabel}</p>
                     </a>
                   ) : (
                     <div className="flex gap-2 items-center bg-white border border-[#D4CFBC] rounded-md px-3 py-1 h-6 w-full text-[12px] text-black/70 min-w-0">
-                      <i className="ri-lock-line"></i>
+                      <Icon name="ri-lock-line" />
                       <p className="truncate">{t.siteLabel}</p>
                     </div>
                   )}
@@ -449,12 +455,12 @@ export default function HomePage() {
       {/* ===== CTA STRIP ===== */}
       <section className="py-[50px] sm:py-[70px]">
         <Reveal className="max-w-[1180px] mx-auto px-5 sm:px-[40px] flex flex-col sm:flex-row flex-wrap items-start sm:items-center justify-between gap-6">
-          <h2 className="font-['Space_Grotesk',sans-serif] font-semibold text-[22px] sm:text-[30px] lg:text-[34px] max-w-[520px]">
+          <h2 className="font-display font-semibold text-[22px] sm:text-[30px] lg:text-[34px] max-w-[520px]">
             Siap membawa cerita bisnis Anda ke internet?
           </h2>
           <WaOpenButton
             as="a"
-            className="font-['JetBrains_Mono',monospace] text-[13px] bg-primary text-body px-[26px] py-[14px] rounded-full tracking-[0.03em] inline-flex items-center gap-2 hover:-translate-y-[2px] transition-transform duration-200 w-full sm:w-auto justify-center cursor-pointer"
+            className="font-mono text-[13px] bg-primary text-body px-[26px] py-[14px] rounded-full tracking-[0.03em] inline-flex items-center gap-2 hover:-translate-y-[2px] transition-transform duration-200 w-full sm:w-auto justify-center cursor-pointer"
           >
             Diskusikan Proyek Anda →
           </WaOpenButton>

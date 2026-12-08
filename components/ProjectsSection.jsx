@@ -37,11 +37,11 @@ export default function ProjectsSection() {
       >
         <div className="max-w-[1180px] mx-auto px-5 sm:px-[40px]">
           <Reveal className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.4fr] gap-[24px] lg:gap-[40px] mb-[40px] sm:mb-[56px]">
-            <div className="font-['JetBrains_Mono',monospace] text-[12px] tracking-[0.14em] uppercase text-accent flex items-center gap-[10px] before:content-[''] before:w-[16px] before:h-[1px] before:bg-primary before:inline-block">
+            <div className="font-mono text-[12px] tracking-[0.14em] uppercase text-accent flex items-center gap-[10px] before:content-[''] before:w-[16px] before:h-[1px] before:bg-primary before:inline-block">
               pengerjaan kami
             </div>
             <div>
-              <h2 className="font-['Space_Grotesk',sans-serif] font-semibold text-[26px] sm:text-[36px] lg:text-[42px] leading-[1.16] sm:leading-[1.12]">
+              <h2 className="font-display font-semibold text-[26px] sm:text-[36px] lg:text-[42px] leading-[1.16] sm:leading-[1.12]">
                 Project yang telah dikerjakan Teamply Nusantara.
               </h2>
               <p className="text-secondary text-[14.5px] sm:text-[15px] mt-4 leading-7 max-w-[720px]">
@@ -71,6 +71,7 @@ export default function ProjectsSection() {
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700"
                   />
 
@@ -185,6 +186,8 @@ export default function ProjectsSection() {
                 alt={active.imageAlt || active.title}
                 width={active.imageWidth}
                 height={active.imageHeight}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto max-h-[55vh] object-cover object-top"
               />
             </div>

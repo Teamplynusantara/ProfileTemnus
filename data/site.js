@@ -34,8 +34,12 @@ export const SITE = {
   establishedSince: '2025',
   copyrightYear: 2026,
 
-  logo: '/asset/Black_and_White_Minimalist_RT_Initial_Logo__2_-removebg-preview.png',
-  logoSquare: '/asset/Black and White Minimalist RT Initial Logo (2).png',
+  // Logo tampil (WebP, sudah dikompres & di-resize).
+  logo: '/asset/teamply-logo.webp',
+  // Versi PNG untuk metadata/OG/favicon (kompatibilitas crawler & Apple).
+  logoPng: '/asset/teamply-logo.png',
+  logoSquare: '/asset/teamply-logo-square.webp',
+  appleIcon: '/asset/teamply-logo-square.png',
 };
 
 /** Daftar opsi paket untuk select di modal WhatsApp (selaras dengan data/packages.js) */

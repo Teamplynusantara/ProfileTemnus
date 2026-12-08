@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react';
 import { templates, getTemplateCategories } from '@/data/templates';
 import FilterButtons from './FilterButtons';
 import SortSelect from './SortSelect';
+import Icon from '@/components/Icon';
 
 /**
  * Katalog template — filter kategori + urutan benar-benar berfungsi,
@@ -90,6 +91,7 @@ export default function TemplateCatalog() {
                   width={1600}
                   height={765}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-auto object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
@@ -124,7 +126,7 @@ export default function TemplateCatalog() {
                     className="inline-flex items-center gap-2 px-2 py-1.5 rounded-full text-primary text-sm font-medium relative after:content-[''] after:absolute after:left-2 after:right-2 after:bottom-1 after:h-[1px] after:bg-primary after:scale-x-0 after:origin-left after:transition-transform after:duration-300 group-hover:after:scale-x-100 cursor-pointer"
                   >
                     Lihat Detail
-                    <i className="ri-arrow-right-up-line"></i>
+                    <Icon name="ri-arrow-right-up-line" />
                   </Link>
                 </div>
               </div>

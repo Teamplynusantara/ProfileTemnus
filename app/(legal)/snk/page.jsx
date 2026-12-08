@@ -47,12 +47,12 @@ export default function SnkPage() {
       <section className="pt-16 sm:pt-24 pb-12 sm:pb-16">
         <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
           <Reveal className="max-w-[780px]">
-            <div className="font-['JetBrains_Mono',monospace] text-[11px] tracking-[0.14em] uppercase text-accent flex items-center gap-[10px] mb-4">
+            <div className="font-mono text-[11px] tracking-[0.14em] uppercase text-accent flex items-center gap-[10px] mb-4">
               <span className="w-[16px] h-[1px] bg-primary inline-block"></span>
               Legal &amp; Informasi
             </div>
 
-            <h1 className="font-['Space_Grotesk',sans-serif] font-semibold text-[38px] sm:text-[52px] leading-[1.08] tracking-[-0.025em] text-primary">
+            <h1 className="font-display font-semibold text-[38px] sm:text-[52px] leading-[1.08] tracking-[-0.025em] text-primary">
               Syarat &amp; Ketentuan
             </h1>
 
@@ -61,7 +61,7 @@ export default function SnkPage() {
               pembayaran, hingga penyelesaian proyek bersama Teamply Nusantara.
             </p>
 
-            <div className="mt-6 inline-flex items-center gap-2 font-['JetBrains_Mono',monospace] text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-secondary/50">
+            <div className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-secondary/50">
               <span className="w-1.5 h-1.5 rounded-full bg-accent"></span>
               Terakhir diperbarui: 11 Agustus 2026, 16:20 WIB
             </div>
@@ -76,7 +76,7 @@ export default function SnkPage() {
             {/* ===== TABLE OF CONTENTS ===== */}
             <aside className="lg:block toc-sidebar">
               <div className="toc-wrapper">
-                <div className="font-['JetBrains_Mono',monospace] text-[10px] uppercase tracking-[0.12em] text-secondary/50 mb-4 ">
+                <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-secondary/50 mb-4 ">
                   Daftar Isi
                 </div>
 

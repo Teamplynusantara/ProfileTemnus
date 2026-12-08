@@ -25,15 +25,18 @@ export default function LegalLayout({ children }) {
                 alt={`Logo ${SITE.name}`}
                 width={36}
                 height={36}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 className="w-9 h-9 object-contain"
               />
 
               <div className="hidden sm:block">
-                <div className="font-['Space_Grotesk',sans-serif] font-semibold text-[15px] text-primary leading-none">
+                <div className="font-display font-semibold text-[15px] text-primary leading-none">
                   {SITE.name}
                 </div>
 
-                <div className="font-['JetBrains_Mono',monospace] text-[9px] uppercase tracking-[0.12em] text-secondary/50 mt-1">
+                <div className="font-mono text-[9px] uppercase tracking-[0.12em] text-secondary/50 mt-1">
                   Digital Solutions
                 </div>
               </div>
@@ -42,7 +45,7 @@ export default function LegalLayout({ children }) {
             {/* Back Button */}
             <Link
               href="/"
-              className="font-['JetBrains_Mono',monospace] text-[11px] sm:text-[12px] uppercase tracking-[0.05em] text-secondary/70 hover:text-primary transition-colors inline-flex items-center gap-2"
+              className="font-mono text-[11px] sm:text-[12px] uppercase tracking-[0.05em] text-secondary/70 hover:text-primary transition-colors inline-flex items-center gap-2"
             >
               <span className="text-base leading-none">←</span>
               Kembali ke Website
@@ -57,13 +60,13 @@ export default function LegalLayout({ children }) {
       <footer className="border-t border-[#d4d0e6] mt-auto">
         <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
           <div className="py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="font-['JetBrains_Mono',monospace] text-[10px] uppercase tracking-[0.08em] text-secondary/40 text-center sm:text-left">
+            <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-secondary/40 text-center sm:text-left">
               © {SITE.copyrightYear} {SITE.name}. All rights reserved.
             </p>
 
             <Link
               href="/"
-              className="font-['JetBrains_Mono',monospace] text-[10px] uppercase tracking-[0.08em] text-secondary/50 hover:text-primary transition-colors"
+              className="font-mono text-[10px] uppercase tracking-[0.08em] text-secondary/50 hover:text-primary transition-colors"
             >
               Kembali ke Beranda ↑
             </Link>

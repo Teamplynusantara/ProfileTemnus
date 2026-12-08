@@ -6,6 +6,7 @@ import WaOpenButton from '@/components/WaModal';
 import { SITE } from '@/data/site';
 import { getGalleryBySlug, galleries } from '@/data/galleries';
 import { KEYWORDS, PAGE_KEYWORDS, mergeKeywords } from '@/data/keywords';
+import Icon from '@/components/Icon';
 
 /** Daftar slug untuk prerender statis (wajib untuk output export). */
 export function generateStaticParams() {
@@ -43,10 +44,10 @@ function prettyUrl(url) {
 }
 
 const kickerClass =
-  "font-['JetBrains_Mono',monospace] text-[12px] tracking-[0.14em] uppercase text-accent flex items-center gap-[10px] before:content-[''] before:w-[16px] before:h-[1px] before:bg-primary before:inline-block";
+  "font-mono text-[12px] tracking-[0.14em] uppercase text-accent flex items-center gap-[10px] before:content-[''] before:w-[16px] before:h-[1px] before:bg-primary before:inline-block";
 
 const headingClass =
-  'font-[\'Space_Grotesk\',sans-serif] font-semibold text-[26px] sm:text-[34px] leading-[1.16]';
+  'font-display font-semibold text-[26px] sm:text-[34px] leading-[1.16]';
 
 export default async function GalleryDetailPage({ params }) {
   const { slug } = await params;
@@ -88,7 +89,7 @@ export default async function GalleryDetailPage({ params }) {
         <div className="max-w-[1180px] mx-auto px-5 sm:px-[40px]">
           {/* ===== BREADCRUMB ===== */}
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-2 font-['JetBrains_Mono',monospace] text-[11px] uppercase tracking-[0.08em] text-secondary/60 list-none">
+            <ol className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-secondary/60 list-none">
               <li>
                 <Link href="/" className="hover:text-primary cursor-pointer">
                   Beranda
@@ -114,7 +115,7 @@ export default async function GalleryDetailPage({ params }) {
               </span>
             </div>
 
-            <h1 className="font-['Space_Grotesk',sans-serif] font-semibold text-[34px] sm:text-[46px] lg:text-[56px] leading-[1.06] tracking-[-0.01em] text-primary max-w-[820px]">
+            <h1 className="font-display font-semibold text-[34px] sm:text-[46px] lg:text-[56px] leading-[1.06] tracking-[-0.01em] text-primary max-w-[820px]">
               {gallery.title}
             </h1>
 
@@ -139,15 +140,15 @@ export default async function GalleryDetailPage({ params }) {
                   href={gallery.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-['JetBrains_Mono',monospace] text-[13px] bg-primary text-body px-[26px] py-[14px] rounded-full tracking-[0.03em] inline-flex items-center gap-2 hover:-translate-y-[2px] transition-transform duration-200 cursor-pointer"
+                  className="font-mono text-[13px] bg-primary text-body px-[26px] py-[14px] rounded-full tracking-[0.03em] inline-flex items-center gap-2 hover:-translate-y-[2px] transition-transform duration-200 cursor-pointer"
                 >
-                  Kunjungi Website <i className="ri-external-link-line"></i>
+                  Kunjungi Website <Icon name="ri-external-link-line" />
                 </a>
               )}
               <WaOpenButton
                 as="a"
                 pesan={`Halo ${SITE.name}, saya lihat project *${gallery.title}* di galeri (${SITE.url}/gallery/${gallery.slug}/) dan ingin membuat website serupa. Bisa didiskusikan?`}
-                className="font-['JetBrains_Mono',monospace] text-[13px] text-primary px-[26px] py-[14px] rounded-full tracking-[0.03em] border border-primary hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer inline-flex items-center gap-2"
+                className="font-mono text-[13px] text-primary px-[26px] py-[14px] rounded-full tracking-[0.03em] border border-primary hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer inline-flex items-center gap-2"
               >
                 Pesan Website Serupa →
               </WaOpenButton>
@@ -171,9 +172,9 @@ export default async function GalleryDetailPage({ params }) {
                     aria-label={`Buka ${prettyUrl(gallery.url)}`}
                     className="flex items-center gap-2 min-w-0 flex-1 h-8 px-3 rounded-md border border-[#D4CFBC] bg-white text-xs text-black/60 hover:text-primary transition-colors cursor-pointer"
                   >
-                    <i className="ri-lock-line shrink-0"></i>
+                    <Icon name="ri-lock-line" className="shrink-0" />
                     <span className="truncate">{prettyUrl(gallery.url)}</span>
-                    <i className="ri-external-link-line ml-auto shrink-0"></i>
+                    <Icon name="ri-external-link-line" className="ml-auto shrink-0" />
                   </a>
                 ) : (
                   <span className="flex-1 h-8 px-3 rounded-md border border-[#D4CFBC] bg-white text-xs text-black/40 flex items-center truncate">
@@ -186,7 +187,11 @@ export default async function GalleryDetailPage({ params }) {
                 alt={gallery.imageAlt || gallery.title}
                 width={1600}
                 height={765}
-                priority
+                preload
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                sizes="(max-width: 1180px) 100vw, 1180px"
                 className="w-full h-auto object-cover object-top"
               />
             </div>
@@ -196,7 +201,7 @@ export default async function GalleryDetailPage({ params }) {
           <Reveal delay="0.15s" className="mt-10">
             <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#D4CFBC] border border-[#D4CFBC] rounded-[16px] overflow-hidden">
               <div className="bg-[#FBFAF6] p-5">
-                <dt className="font-['JetBrains_Mono',monospace] text-[10px] uppercase tracking-[0.1em] text-secondary/60">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-secondary/60">
                   Kategori
                 </dt>
                 <dd className="font-semibold text-primary text-[14.5px] mt-1.5 list-none">
@@ -204,7 +209,7 @@ export default async function GalleryDetailPage({ params }) {
                 </dd>
               </div>
               <div className="bg-[#FBFAF6] p-5">
-                <dt className="font-['JetBrains_Mono',monospace] text-[10px] uppercase tracking-[0.1em] text-secondary/60">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-secondary/60">
                   Tahun
                 </dt>
                 <dd className="font-semibold text-primary text-[14.5px] mt-1.5 list-none">
@@ -212,7 +217,7 @@ export default async function GalleryDetailPage({ params }) {
                 </dd>
               </div>
               <div className="bg-[#FBFAF6] p-5">
-                <dt className="font-['JetBrains_Mono',monospace] text-[10px] uppercase tracking-[0.1em] text-secondary/60">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-secondary/60">
                   Layanan
                 </dt>
                 <dd className="font-semibold text-primary text-[14.5px] mt-1.5 list-none">
@@ -220,7 +225,7 @@ export default async function GalleryDetailPage({ params }) {
                 </dd>
               </div>
               <div className="bg-[#FBFAF6] p-5">
-                <dt className="font-['JetBrains_Mono',monospace] text-[10px] uppercase tracking-[0.1em] text-secondary/60">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-secondary/60">
                   Live Website
                 </dt>
                 <dd className="mt-1.5 list-none">
@@ -253,7 +258,7 @@ export default async function GalleryDetailPage({ params }) {
                     key={highlight}
                     className="group flex gap-4 items-start bg-[#FBFAF6] border border-[#D4CFBC] rounded-[16px] p-5 hover:border-primary transition-colors duration-300"
                   >
-                    <span className="font-['JetBrains_Mono',monospace] text-[13px] text-accent shrink-0 pt-0.5 group-hover:text-primary transition-colors">
+                    <span className="font-mono text-[13px] text-accent shrink-0 pt-0.5 group-hover:text-primary transition-colors">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <p className="text-secondary text-[14.5px] leading-6">
@@ -269,10 +274,10 @@ export default async function GalleryDetailPage({ params }) {
           <Reveal className="mt-16">
             <div className="bg-primary text-body rounded-[24px] p-8 sm:p-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div>
-                <p className="font-['JetBrains_Mono',monospace] text-[11px] tracking-[0.14em] uppercase text-body/60 mb-3">
+                <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-body/60 mb-3">
                   Punya ide serupa?
                 </p>
-                <h2 className="font-['Space_Grotesk',sans-serif] font-semibold text-[24px] sm:text-[30px] leading-tight max-w-[520px]">
+                <h2 className="font-display font-semibold text-[24px] sm:text-[30px] leading-tight max-w-[520px]">
                   Kami bisa buatkan website dengan hasil seperti ini untuk
                   bisnismu.
                 </h2>
@@ -280,7 +285,7 @@ export default async function GalleryDetailPage({ params }) {
               <WaOpenButton
                 as="a"
                 pesan={`Halo ${SITE.name}, saya suka hasil project *${gallery.title}* dan ingin membuat website serupa untuk kebutuhan saya.`}
-                className="font-['JetBrains_Mono',monospace] text-[13px] bg-body text-primary px-[26px] py-[14px] rounded-full tracking-[0.03em] inline-flex items-center gap-2 hover:-translate-y-[2px] transition-transform duration-200 shrink-0 cursor-pointer"
+                className="font-mono text-[13px] bg-body text-primary px-[26px] py-[14px] rounded-full tracking-[0.03em] inline-flex items-center gap-2 hover:-translate-y-[2px] transition-transform duration-200 shrink-0 cursor-pointer"
               >
                 Pesan Website Serupa →
               </WaOpenButton>
@@ -293,13 +298,13 @@ export default async function GalleryDetailPage({ params }) {
               <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
                 <div>
                   <div className={`${kickerClass} mb-3`}>Proyek Lainnya</div>
-                  <h2 className="font-['Space_Grotesk',sans-serif] font-semibold text-[22px] sm:text-[28px]">
+                  <h2 className="font-display font-semibold text-[22px] sm:text-[28px]">
                     Jelajahi hasil kerja kami yang lain
                   </h2>
                 </div>
                 <Link
                   href="/gallery/"
-                  className="font-['JetBrains_Mono',monospace] text-[12px] border border-primary px-5 py-2.5 rounded-full text-primary hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer"
+                  className="font-mono text-[12px] border border-primary px-5 py-2.5 rounded-full text-primary hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer"
                 >
                   Lihat Semua Galeri
                 </Link>
@@ -319,6 +324,7 @@ export default async function GalleryDetailPage({ params }) {
                         width={1600}
                         height={765}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-auto object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
                       />
                     </div>
@@ -327,7 +333,7 @@ export default async function GalleryDetailPage({ params }) {
                         <p className="font-semibold text-primary truncate">
                           {g.title}
                         </p>
-                        <span className="text-[11px] font-['JetBrains_Mono',monospace] text-secondary/50 shrink-0">
+                        <span className="text-[11px] font-mono text-secondary/50 shrink-0">
                           {g.addedAt?.slice(0, 4)}
                         </span>
                       </div>

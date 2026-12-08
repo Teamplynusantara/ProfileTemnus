@@ -22,9 +22,11 @@ export default function Footer() {
                 alt={`${SITE.name} Logo`}
                 width={50}
                 height={50}
+                loading="lazy"
+                decoding="async"
                 className="w-[50px] h-[50px] object-cover rounded-full"
               />
-              <span className="font-['Space_Grotesk',sans-serif] font-bold text-[15px]">
+              <span className="font-display font-bold text-[15px]">
                 TEAMPLYNUSANTARA
               </span>
             </div>
@@ -37,7 +39,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-['JetBrains_Mono',monospace] text-[11.5px] uppercase tracking-[0.08em] text-body/50 mb-[18px]">
+            <h2 className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-body/50 mb-[18px]">
               Navigasi
             </h2>
             <ul className="list-none space-y-[12px]">
@@ -55,7 +57,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-['JetBrains_Mono',monospace] text-[11.5px] uppercase tracking-[0.08em] text-body/50 mb-[18px]">
+            <h2 className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-body/50 mb-[18px]">
               Kontak
             </h2>
             <ul className="list-none space-y-[12px]">
@@ -89,7 +91,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-['JetBrains_Mono',monospace] text-[11.5px] uppercase tracking-[0.08em] text-body/50 mb-[18px]">
+            <h2 className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-body/50 mb-[18px]">
               Ikuti Kami
             </h2>
             <ul className="list-none space-y-[12px]">
@@ -124,7 +126,7 @@ export default function Footer() {
           Bogor, Jabodetabek, serta seluruh Indonesia.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 py-[22px] sm:py-[26px] font-['JetBrains_Mono',monospace] text-[11px] sm:text-[11.5px] text-body/45">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 py-[22px] sm:py-[26px] font-mono text-[11px] sm:text-[11.5px] text-body/45">
           <span>
             © {SITE.copyrightYear} {SITE.name}. Seluruh hak cipta dilindungi.
           </span>

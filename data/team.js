@@ -39,7 +39,7 @@ export const team = [
       'Mengembangkan website responsif dengan perpaduan UI/UX yang rapi, navigasi intuitif, dan tampilan yang adaptif.',
     jobDesc: ['UI/UX Design', 'Responsive Design'],
     url: 'https://www.denizrizki.my.id',
-    image: '/asset/portodeniz.png',
+    image: '/asset/porto-deniz.webp',
     imageAlt: 'Portfolio Deniz Rizki Attila',
     imageWidth: 1918,
     imageHeight: 907,

@@ -26,7 +26,7 @@ export const galleries = [
     title: 'Portofolio Zulfran',
     category: 'Portofolio',
     url: 'https://www.zulfran.art',
-    image: '/asset/portofoliozulfran.png',
+    image: '/asset/project-zulfran.webp',
     imageAlt: 'Tampilan website portofolio Zulfran',
     description:
       'Website portofolio personal untuk memperkenalkan Zulfran sebagai 3D Designer dengan konsep visual minimalis dan identitas yang kuat.',
@@ -38,7 +38,7 @@ export const galleries = [
     title: 'Anniversary Website',
     category: 'Lainnya',
     url: 'https://anniversary-alpha-five.vercel.app',
-    image: '/asset/anniversaryweb.png',
+    image: '/asset/project-anniversary.webp',
     imageAlt: 'Website Anniversary',
     description:
       'Website Anniversary bersama pasangan dengan konsep visual minimalis dan identitas yang kuat.',
@@ -50,7 +50,7 @@ export const galleries = [
     title: 'Hanif Imam',
     category: 'Portofolio',
     url: 'https://www.hanifportfolio.com',
-    image: '/asset/hanifportofolio.png',
+    image: '/asset/project-hanif.webp',
     imageAlt: 'Website portfolio Hanif Imam',
     description:
       'Website portfolio personal untuk menampilkan identitas, karya Graphic Design, dan Digital Illustration dengan visual yang kuat.',
@@ -62,7 +62,7 @@ export const galleries = [
     title: 'Ikan Bakar Segar Ciomas',
     category: 'UMKM',
     url: 'https://www.ikanbakarsegarciomas.com',
-    image: '/asset/ikanbakarsegar.png',
+    image: '/asset/project-ikan-bakar.webp',
     imageAlt: 'Website UMKM Ikan Bakar Segar Ciomas',
     description:
       'Website UMKM Ikan Bakar Segar Ciomas dengan konsep visual minimalis dan identitas yang kuat.',

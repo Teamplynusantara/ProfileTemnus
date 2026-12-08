@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { galleries, getGalleryCategories } from '@/data/galleries';
 import FilterButtons from './FilterButtons';
+import Icon from '@/components/Icon';
 
 /**
  * Katalog galeri — filter kategori + jumlah item bekerja otomatis,
@@ -63,11 +64,11 @@ export default function GalleryCatalog() {
                       onClick={(e) => e.stopPropagation()}
                       className="flex items-center gap-2 min-w-0 flex-1 h-7 px-3 rounded-md border border-[#D4CFBC] bg-white text-xs text-black/60 hover:text-primary transition-colors cursor-pointer"
                     >
-                      <i className="ri-lock-line shrink-0"></i>
+                      <Icon name="ri-lock-line" className="shrink-0" />
                       <span className="truncate">
                         {g.url.replace(/^https?:\/\//, '')}
                       </span>
-                      <i className="ri-external-link-line ml-auto shrink-0"></i>
+                      <Icon name="ri-external-link-line" className="ml-auto shrink-0" />
                     </a>
                   )}
                 </div>
@@ -78,6 +79,7 @@ export default function GalleryCatalog() {
                   width={1600}
                   height={765}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-auto object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
@@ -104,7 +106,7 @@ export default function GalleryCatalog() {
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-[#D4CFBC] text-sm font-medium hover:bg-primary/85 transition-colors duration-300 cursor-pointer"
                   >
                     Lihat Detail
-                    <i className="ri-arrow-right-up-line"></i>
+                    <Icon name="ri-arrow-right-up-line" />
                   </Link>
 
                   {g.url && (
@@ -115,7 +117,7 @@ export default function GalleryCatalog() {
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-primary/30 text-primary text-sm hover:bg-primary/5 transition-colors duration-300 cursor-pointer"
                     >
                       Lihat Website
-                      <i className="ri-external-link-line"></i>
+                      <Icon name="ri-external-link-line" />
                     </a>
                   )}
                 </div>

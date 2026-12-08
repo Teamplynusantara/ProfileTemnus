@@ -6,6 +6,7 @@ import WaOpenButton from "@/components/WaModal";
 import { SITE, formatRupiah } from "@/data/site";
 import { templates, getTemplateBySlug } from "@/data/templates";
 import { KEYWORDS, PAGE_KEYWORDS, mergeKeywords } from "@/data/keywords";
+import Icon from '@/components/Icon';
 
 /* ──── Static params untuk static export Next.js ──── */
 export function generateStaticParams() {
@@ -55,7 +56,7 @@ function getNextTemplate(currentSlug) {
 }
 
 const kickerClass =
-  "font-['JetBrains_Mono',monospace] text-[12px] tracking-[0.14em] uppercase text-accent flex items-center gap-[10px] before:content-[''] before:w-[16px] before:h-[1px] before:bg-primary before:inline-block";
+  "font-mono text-[12px] tracking-[0.14em] uppercase text-accent flex items-center gap-[10px] before:content-[''] before:w-[16px] before:h-[1px] before:bg-primary before:inline-block";
 
 export default async function TemplateDetailPage({ params }) {
   const { slug } = await params;
@@ -170,7 +171,7 @@ export default async function TemplateDetailPage({ params }) {
         <div className="max-w-[1180px] mx-auto px-5 sm:px-[40px]">
           {/* ===== BREADCRUMB ===== */}
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-2 font-['JetBrains_Mono',monospace] text-[11px] uppercase tracking-[0.08em] text-secondary/60 list-none">
+            <ol className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-secondary/60 list-none">
               <li>
                 <Link
                   href="/"
@@ -205,7 +206,7 @@ export default async function TemplateDetailPage({ params }) {
                   </span>
                 </div>
 
-                <h1 className="font-['Space_Grotesk',sans-serif] font-semibold text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.01em] text-primary">
+                <h1 className="font-display font-semibold text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.01em] text-primary">
                   {template.title}
                 </h1>
 
@@ -243,16 +244,16 @@ export default async function TemplateDetailPage({ params }) {
             <aside aria-label="Pembelian" className="lg:sticky lg:top-28">
               <Reveal delay="0.1s">
                 <div className="bg-[#FBFAF6] border-2 border-[#D4CFBC] rounded-[24px] p-6 sm:p-8 shadow-[0_16px_40px_-20px_rgba(38,35,122,0.18)]">
-                  <span className="font-['JetBrains_Mono',monospace] text-[11px] uppercase tracking-[0.12em] text-secondary/60">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-secondary/60">
                     Harga Template
                   </span>
 
-                  <div className="font-['Space_Grotesk',sans-serif] font-bold text-[34px] sm:text-[40px] text-primary leading-tight mt-1">
+                  <div className="font-display font-bold text-[34px] sm:text-[40px] text-primary leading-tight mt-1">
                     {priceDisplay}
                   </div>
 
                   <p className="text-xs text-secondary/60 mt-1 mb-6 flex items-center gap-1.5">
-                    <i className="ri-checkbox-circle-fill text-accent text-sm"></i>
+                    <Icon name="ri-checkbox-circle-fill" className="text-accent text-sm" />
                     Bayar sekali, tanpa biaya langganan
                   </p>
 
@@ -261,10 +262,10 @@ export default async function TemplateDetailPage({ params }) {
                       href={waBuyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full font-['JetBrains_Mono',monospace] text-[13px] bg-primary text-body py-[14px] px-6 rounded-full tracking-[0.03em] inline-flex items-center justify-center gap-2 hover:-translate-y-[2px] transition-transform duration-200 cursor-pointer shadow-sm text-center"
+                      className="w-full font-mono text-[13px] bg-primary text-body py-[14px] px-6 rounded-full tracking-[0.03em] inline-flex items-center justify-center gap-2 hover:-translate-y-[2px] transition-transform duration-200 cursor-pointer shadow-sm text-center"
                     >
                       Beli Sekarang{" "}
-                      <i className="ri-whatsapp-line text-[16px]"></i>
+                      <Icon name="ri-whatsapp-line" className="text-[16px]" />
                     </a>
 
                     {template.demoUrl ? (
@@ -272,16 +273,16 @@ export default async function TemplateDetailPage({ params }) {
                         href={template.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full font-['JetBrains_Mono',monospace] text-[13px] text-primary py-[13px] px-6 rounded-full tracking-[0.03em] border border-primary hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer inline-flex items-center justify-center gap-2 text-center"
+                        className="w-full font-mono text-[13px] text-primary py-[13px] px-6 rounded-full tracking-[0.03em] border border-primary hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer inline-flex items-center justify-center gap-2 text-center"
                       >
                         Lihat Live Preview{" "}
-                        <i className="ri-external-link-line"></i>
+                        <Icon name="ri-external-link-line" />
                       </a>
                     ) : (
                       <WaOpenButton
                         as="a"
                         pesan={`Halo ${SITE.name}, saya ingin tanya-tanya terlebih dahulu tentang template *${template.title}*.`}
-                        className="w-full font-['JetBrains_Mono',monospace] text-[13px] text-primary py-[13px] px-6 rounded-full tracking-[0.03em] border border-primary hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer inline-flex items-center justify-center gap-2 text-center"
+                        className="w-full font-mono text-[13px] text-primary py-[13px] px-6 rounded-full tracking-[0.03em] border border-primary hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer inline-flex items-center justify-center gap-2 text-center"
                       >
                         Tanya Dulu via WhatsApp
                       </WaOpenButton>
@@ -290,7 +291,7 @@ export default async function TemplateDetailPage({ params }) {
 
                   {/* Yang Termasuk */}
                   <div className="mt-7 pt-6 border-t border-[#D4CFBC]">
-                    <p className="font-['JetBrains_Mono',monospace] text-[11px] uppercase tracking-[0.1em] text-secondary/60 mb-3">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-secondary/60 mb-3">
                       Yang Anda Dapatkan:
                     </p>
                     <ul className="space-y-2.5">
@@ -299,7 +300,7 @@ export default async function TemplateDetailPage({ params }) {
                           key={item}
                           className="flex items-start gap-2.5 text-[13.5px] text-secondary/85 leading-snug"
                         >
-                          <i className="ri-check-line text-accent font-bold mt-0.5 shrink-0"></i>
+                          <Icon name="ri-check-line" className="text-accent font-bold mt-0.5 shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -308,7 +309,7 @@ export default async function TemplateDetailPage({ params }) {
 
                   {/* Pengiriman Note */}
                   <div className="mt-6 p-3.5 rounded-xl bg-primary/[0.04] border border-primary/10 flex items-center gap-3">
-                    <i className="ri-shield-flash-line text-accent text-xl shrink-0"></i>
+                    <Icon name="ri-shield-flash-line" className="text-accent text-xl shrink-0" />
                     <p className="text-[12px] text-secondary/70 leading-relaxed">
                       Pengiriman file instan melalui WhatsApp & email setelah
                       bukti transfer dikonfirmasi.
@@ -325,7 +326,7 @@ export default async function TemplateDetailPage({ params }) {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
                 <div className="lg:col-span-4">
                   <div className={`${kickerClass} mb-3`}>Fitur Template</div>
-                  <h2 className="font-['Space_Grotesk',sans-serif] font-semibold text-[24px] sm:text-[32px] text-primary leading-tight">
+                  <h2 className="font-display font-semibold text-[24px] sm:text-[32px] text-primary leading-tight">
                     Isi Template
                   </h2>
                   <p className="text-secondary/75 text-[14.5px] leading-relaxed mt-3">
@@ -341,10 +342,10 @@ export default async function TemplateDetailPage({ params }) {
                         key={f.title}
                         className="bg-[#FBFAF6] border border-[#D4CFBC] rounded-[16px] p-5 hover:border-primary transition-colors duration-300"
                       >
-                        <span className="font-['JetBrains_Mono',monospace] text-[12px] text-accent block mb-2">
+                        <span className="font-mono text-[12px] text-accent block mb-2">
                           0{i + 1}.
                         </span>
-                        <h3 className="font-['Space_Grotesk',sans-serif] font-semibold text-primary text-[16.5px]">
+                        <h3 className="font-display font-semibold text-primary text-[16.5px]">
                           {f.title}
                         </h3>
                         {f.desc && (
@@ -366,7 +367,7 @@ export default async function TemplateDetailPage({ params }) {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div className="lg:col-span-4">
                   <div className={`${kickerClass} mb-3`}>Detail Teknis</div>
-                  <h2 className="font-['Space_Grotesk',sans-serif] font-semibold text-[24px] sm:text-[32px] text-primary leading-tight">
+                  <h2 className="font-display font-semibold text-[24px] sm:text-[32px] text-primary leading-tight">
                     Spesifikasi
                   </h2>
                   <p className="text-secondary/75 text-[14.5px] leading-relaxed mt-3">
@@ -382,7 +383,7 @@ export default async function TemplateDetailPage({ params }) {
                         key={key}
                         className="bg-[#FBFAF6] p-4 sm:p-5 flex flex-col justify-center"
                       >
-                        <dt className="font-['JetBrains_Mono',monospace] text-[10px] uppercase tracking-[0.1em] text-secondary/60">
+                        <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-secondary/60">
                           {key}
                         </dt>
                         <dd className="font-semibold text-primary text-[14px] sm:text-[14.5px] mt-1.5">
@@ -404,7 +405,7 @@ export default async function TemplateDetailPage({ params }) {
                   <div className={`${kickerClass} mb-3`}>
                     Bantuan & Tanya Jawab
                   </div>
-                  <h2 className="font-['Space_Grotesk',sans-serif] font-semibold text-[24px] sm:text-[32px] text-primary leading-tight">
+                  <h2 className="font-display font-semibold text-[24px] sm:text-[32px] text-primary leading-tight">
                     Pertanyaan Umum
                   </h2>
                   <p className="text-secondary/75 text-[14.5px] leading-relaxed mt-3">
@@ -422,7 +423,7 @@ export default async function TemplateDetailPage({ params }) {
                       >
                         <summary className="font-semibold text-primary text-[15px] sm:text-[16px] cursor-pointer hover:text-accent transition-colors flex items-center justify-between gap-4 list-none">
                           <span>{item.q}</span>
-                          <i className="ri-arrow-down-s-line text-lg text-accent transition-transform duration-200 group-open:rotate-180 shrink-0"></i>
+                          <Icon name="ri-arrow-down-s-line" className="text-lg text-accent transition-transform duration-200 group-open:rotate-180 shrink-0" />
                         </summary>
                         <p className="text-secondary/75 text-[14px] leading-relaxed mt-3 pr-6">
                           {item.a}
@@ -444,16 +445,16 @@ export default async function TemplateDetailPage({ params }) {
               >
                 <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <div>
-                    <span className="font-['JetBrains_Mono',monospace] text-[11px] tracking-[0.14em] uppercase text-body/60 block mb-2">
+                    <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-body/60 block mb-2">
                       Template Berikutnya
                     </span>
-                    <h3 className="font-['Space_Grotesk',sans-serif] font-semibold text-[26px] sm:text-[38px] leading-tight">
+                    <h3 className="font-display font-semibold text-[26px] sm:text-[38px] leading-tight">
                       {next.title}
                     </h3>
                   </div>
 
-                  <span className="font-['JetBrains_Mono',monospace] text-[13px] bg-body text-primary px-5 py-2.5 rounded-full inline-flex items-center gap-2 self-start sm:self-auto group-hover:gap-3 transition-all duration-200">
-                    Lihat Template <i className="ri-arrow-right-line"></i>
+                  <span className="font-mono text-[13px] bg-body text-primary px-5 py-2.5 rounded-full inline-flex items-center gap-2 self-start sm:self-auto group-hover:gap-3 transition-all duration-200">
+                    Lihat Template <Icon name="ri-arrow-right-line" />
                   </span>
                 </div>
               </Link>
@@ -464,7 +465,7 @@ export default async function TemplateDetailPage({ params }) {
           <div className="mt-16 text-center">
             <Link
               href="/template-web/"
-              className="font-['JetBrains_Mono',monospace] text-[13px] border border-primary text-primary px-7 py-3.5 rounded-full tracking-[0.03em] hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer inline-flex items-center gap-2"
+              className="font-mono text-[13px] border border-primary text-primary px-7 py-3.5 rounded-full tracking-[0.03em] hover:bg-primary hover:text-body transition-colors duration-200 cursor-pointer inline-flex items-center gap-2"
             >
               ← Lihat Semua Template
             </Link>
